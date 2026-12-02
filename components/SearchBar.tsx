@@ -17,7 +17,7 @@ export default function SearchBar() {
   return (
     <form onSubmit={handleSubmit} className="bg-white rounded-full shadow-md flex items-center gap-3 px-5 py-4">
       <button type="submit" aria-label="Caută">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8342E" strokeWidth="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" strokeWidth="2" style={{ stroke: "rgb(var(--c-coral))" }}>
           <circle cx="11" cy="11" r="7" />
           <path d="m21 21-4.3-4.3" strokeLinecap="round" />
         </svg>

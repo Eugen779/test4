@@ -11,5 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default function CourierLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // Pagina curierilor rămâne mereu în stilul clasic, indiferent de tema magazinului
+  return <div data-theme="default">{children}</div>;
 }

@@ -68,6 +68,18 @@ Din `/admin`:
   subtitlu și buton — exact ca "Icre premium" din referința ta.
 - **Comenzi** — vezi comenzile primite și le schimbi statusul.
 
+## Stilul site-ului (tema de Crăciun)
+
+Din **Admin > Setări > Stilul site-ului** alegi între „Clasic Ocean" și „Crăciun"
+(ghirlandă cu luminițe, globuri, crenguțe de brad, zăpadă, căciula lui Moș Crăciun pe logo).
+
+Prima dată, rulează în Supabase (SQL Editor) fișierul `supabase/migration-theme.sql`,
+care adaugă coloana `theme` în tabelul `settings`. După aceea, schimbarea se face doar din admin.
+
+Pentru a modifica aspectul: culorile temelor sunt în `app/globals.css` (blocurile
+`:root[data-theme="..."]`), decorurile în `components/Christmas*.tsx` și
+`public/images/xmas/`. Textul „Sărbători fericite!" e în `components/ChristmasGreeting.tsx`.
+
 ## Ce mai lipsește / de discutat
 
 Codul livrat acoperă homepage-ul, categoriile, produsele și tot panoul de

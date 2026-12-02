@@ -35,9 +35,8 @@ export default function ProductCard({ product }: { product: Product }) {
             width="18"
             height="18"
             viewBox="0 0 24 24"
-            fill={fav ? "#C8342E" : "none"}
-            stroke="#C8342E"
             strokeWidth="2"
+            style={{ fill: fav ? "rgb(var(--c-coral))" : "none", stroke: "rgb(var(--c-coral))" }}
           >
             <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
           </svg>

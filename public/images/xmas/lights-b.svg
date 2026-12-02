@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="30" viewBox="0 0 120 30"><defs><radialGradient id="g-red"><stop offset="0" stop-color="#ff2a2a" stop-opacity=".9"/><stop offset=".45" stop-color="#ff4d4d" stop-opacity=".35"/><stop offset="1" stop-color="#ff4d4d" stop-opacity="0"/></radialGradient><radialGradient id="g-gold"><stop offset="0" stop-color="#ffc21f" stop-opacity=".9"/><stop offset=".45" stop-color="#ffe07a" stop-opacity=".35"/><stop offset="1" stop-color="#ffe07a" stop-opacity="0"/></radialGradient><radialGradient id="g-blue"><stop offset="0" stop-color="#2f9bff" stop-opacity=".9"/><stop offset=".45" stop-color="#7cc8ff" stop-opacity=".35"/><stop offset="1" stop-color="#7cc8ff" stop-opacity="0"/></radialGradient><radialGradient id="g-white"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".9"/><stop offset=".45" stop-color="#fffbe8" stop-opacity=".35"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></radialGradient></defs><circle cx="37.2" cy="18.5" r="9" fill="url(#g-gold)" opacity=".8"/>
+<rect x="36.1" y="12.8" width="2.2" height="3" fill="#0b3a21"/>
+<ellipse cx="37.2" cy="18.5" rx="2.7" ry="3.7" fill="#ffc21f"/>
+<ellipse cx="36.4" cy="17.5" rx="1" ry="1.5" fill="#fff" opacity=".85"/>
+<circle cx="82.8" cy="18.5" r="9" fill="url(#g-blue)" opacity=".8"/>
+<rect x="81.7" y="12.8" width="2.2" height="3" fill="#0b3a21"/>
+<ellipse cx="82.8" cy="18.5" rx="2.7" ry="3.7" fill="#2f9bff"/>
+<ellipse cx="82.0" cy="17.5" rx="1" ry="1.5" fill="#fff" opacity=".85"/></svg>

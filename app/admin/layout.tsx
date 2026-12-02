@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="min-h-screen flex bg-cream">
+    <div data-theme="default" className="min-h-screen flex bg-cream">
       <aside className="w-60 shrink-0 bg-navy text-cream p-4 hidden sm:flex flex-col">
         <div className="px-2 mb-6">
           <h1 className="font-display font-bold text-lg">Ocean Produs</h1>

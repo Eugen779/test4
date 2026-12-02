@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase-server";
 import Header from "@/components/Header";
 import HeroSlider from "@/components/HeroSlider";
 import SearchBar from "@/components/SearchBar";
+import ChristmasGreeting from "@/components/ChristmasGreeting";
 import CategoryGrid from "@/components/CategoryGrid";
 import ProductCard from "@/components/ProductCard";
 import { PUBLIC_PRODUCT_COLUMNS } from "@/lib/product-columns";
@@ -28,6 +29,7 @@ export default async function HomePage() {
     <main className="min-h-screen bg-cream">
       <Header />
       <HeroSlider banners={(banners as Banner[]) ?? []} />
+      <ChristmasGreeting />
 
       {/* Căutare */}
       <div className="px-4 pt-3 pb-2">

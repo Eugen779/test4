@@ -51,6 +51,7 @@ export type Settings = {
   min_order_enabled: boolean;
   min_order_amount: number;
   courier_pin: string;
+  theme?: "default" | "christmas" | null;
 };
 
 export type DeliverySlot = {

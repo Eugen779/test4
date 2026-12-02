@@ -8,6 +8,35 @@
   --font-caveat: "Caveat";
 }
 
+/* ---------- TEME ----------
+   Culorile sunt canale RGB (folosite de Tailwind: rgb(var(--c-coral) / <alpha>)).
+   Tema activă se alege din Admin > Setări și ajunge ca data-theme pe <html>.
+   `[data-theme="default"]` există și separat, ca panoul de admin și pagina de
+   curieri să rămână mereu în stilul clasic, indiferent de tema magazinului. */
+:root,
+[data-theme="default"] {
+  --c-kraft: 228 213 183;      /* #E4D5B7 */
+  --c-kraft-dark: 201 180 140; /* #C9B48C */
+  --c-navy: 22 35 61;          /* #16233D */
+  --c-coral: 200 52 46;        /* #C8342E */
+  --c-coral-dark: 163 38 32;   /* #A32620 */
+  --c-cream: 251 246 236;      /* #FBF6EC */
+  --c-rope: 139 111 71;        /* #8B6F47 */
+  --c-seafoam: 127 166 154;    /* #7FA69A */
+}
+
+/* Crăciun: verde de brad, roșu festiv, auriu și alb de nea */
+:root[data-theme="christmas"] {
+  --c-kraft: 239 228 196;      /* #EFE4C4 — auriu pal */
+  --c-kraft-dark: 201 162 75;  /* #C9A24B — auriu vechi */
+  --c-navy: 18 54 42;          /* #12362A — verde de brad */
+  --c-coral: 190 30 45;        /* #BE1E2D — roșu Crăciun */
+  --c-coral-dark: 143 21 32;   /* #8F1520 */
+  --c-cream: 250 247 240;      /* #FAF7F0 — alb de nea */
+  --c-rope: 122 78 43;         /* #7A4E2B — scoarță */
+  --c-seafoam: 79 144 102;     /* #4F9066 — verde brad deschis */
+}
+
 * {
   scroll-behavior: smooth;
 }
@@ -48,7 +77,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #C8342E;
+  outline: 2px solid rgb(var(--c-coral));
   outline-offset: 2px;
 }
 
@@ -58,6 +87,16 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  /* animațiile infinite de Crăciun se opresc complet (nu doar se accelerează) */
+  .xmas-flake,
+  .xmas-garland-lights-a,
+  .xmas-garland-lights-b,
+  .xmas-bauble {
+    animation: none !important;
+  }
+  .xmas-flake {
+    display: none;
+  }
 }
 
 /* Divider tip "sfoară" — refolosit între secțiuni pe homepage */
@@ -65,7 +104,7 @@ textarea:focus-visible {
   height: 2px;
   background-image: repeating-linear-gradient(
     90deg,
-    #8B6F47 0 12px,
+    rgb(var(--c-rope)) 0 12px,
     transparent 12px 20px
   );
   opacity: 0.5;
@@ -78,4 +117,188 @@ textarea:focus-visible {
 }
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+
+/* =====================================================================
+   TEMA CRĂCIUN
+   Elementele decorative sunt mereu în pagină, dar ascunse (`.xmas-only`)
+   până când tema "christmas" e activă — așa paginile nu trebuie să știe
+   ce temă rulează. Imaginile sunt în /public/images/xmas.
+   ===================================================================== */
+.xmas-only {
+  display: none;
+}
+:root[data-theme="christmas"] .xmas-only {
+  display: block;
+}
+
+/* Header: loc pentru ghirlandă deasupra butoanelor */
+:root[data-theme="christmas"] .site-header {
+  padding-top: 20px;
+  border-bottom-color: rgb(var(--c-kraft-dark) / 0.6);
+  box-shadow: 0 2px 10px rgb(var(--c-navy) / 0.08);
+}
+
+/* Ghirlanda de brad cu fundiță, bace și luminițe care pâlpâie */
+.xmas-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 30px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-garland > span {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 120px 30px;
+  background-position: center top;
+}
+.xmas-garland-base {
+  background-image: url("/images/xmas/garland.svg");
+}
+.xmas-garland-lights-a {
+  background-image: url("/images/xmas/lights-a.svg");
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+}
+.xmas-garland-lights-b {
+  background-image: url("/images/xmas/lights-b.svg");
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+  animation-delay: -0.9s;
+}
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Globuri atârnate de ghirlandă, care se leagănă ușor */
+.xmas-baubles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+}
+.xmas-bauble {
+  position: absolute;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: xmas-sway 3.4s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+.xmas-bauble::before {
+  content: "";
+  width: 1px;
+  height: var(--len, 16px);
+  background: rgb(201 162 75 / 0.95);
+}
+.xmas-bauble img {
+  display: block;
+  width: var(--size, 26px);
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25));
+}
+@keyframes xmas-sway {
+  from {
+    transform: translateX(-50%) rotate(-5deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(5deg);
+  }
+}
+
+/* Căciula lui Moș Crăciun, pusă pe logo */
+.xmas-hat {
+  position: absolute;
+  left: 0;
+  top: -22px;
+  width: 42px;
+  height: auto;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3));
+}
+
+/* Zăpada care cade (fixă pe ecran, nu blochează click-urile) */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: #fff;
+  /* contur albăstrui fin, ca fulgii să se vadă și pe fundal deschis */
+  box-shadow: 0 0 0 1px rgb(150 185 220 / 0.55), 0 0 4px 1px rgb(255 255 255 / 0.9);
+  opacity: var(--o);
+  /* cădere pe `transform`, legănare pe `translate` — amândouă ieftine pentru GPU */
+  animation: xmas-fall var(--d) linear infinite, xmas-drift 5s ease-in-out infinite alternate;
+  animation-delay: var(--delay), var(--delay);
+  will-change: transform;
+}
+@keyframes xmas-fall {
+  from {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(105vh);
+  }
+}
+@keyframes xmas-drift {
+  from {
+    translate: calc(var(--drift) * -1) 0;
+  }
+  to {
+    translate: var(--drift) 0;
+  }
+}
+
+/* Mesaj de sărbători cu crenguțe de brad, pe homepage */
+.xmas-greeting {
+  display: none;
+}
+:root[data-theme="christmas"] .xmas-greeting {
+  display: flex;
+}
+.xmas-greeting-text {
+  font-family: var(--font-caveat), cursive;
+  font-weight: 600;
+  color: rgb(var(--c-coral));
+  line-height: 1.1;
+}
+
+/* Divider de Crăciun: bastonaș cu dungi roșu-alb */
+:root[data-theme="christmas"] .rope-divider {
+  height: 5px;
+  border-radius: 9999px;
+  opacity: 0.85;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(var(--c-coral)) 0 7px,
+    #fff 7px 14px
+  );
+}
+
+/* Titlurile de secțiune primesc un mic accent auriu */
+:root[data-theme="christmas"] h2.font-display {
+  text-shadow: 0 1px 0 rgb(201 162 75 / 0.35);
 }

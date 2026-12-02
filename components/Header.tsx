@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/lib/cart-context";
+import ChristmasHeaderDecor from "@/components/ChristmasHeaderDecor";
 
 // Header prezent pe fiecare pagină — logo-ul real, click te duce la homepage.
 // Meniul hamburger deschide un sertar lateral cu navigare.
@@ -12,7 +13,8 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-kraftDark/40">
+      <header className="site-header sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-kraftDark/40">
+        <ChristmasHeaderDecor />
         <div className="relative max-w-6xl mx-auto flex items-center justify-between px-4 py-1.5">
           <button aria-label="Deschide meniul" onClick={() => setMenuOpen(true)} className="p-2 -ml-2">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -28,6 +30,9 @@ export default function Header() {
             className="absolute left-1/2 -translate-x-1/2 top-full -translate-y-1/2 z-10"
           >
             <Image src="/images/logo.png" alt="Ocean Produs" width={96} height={96} className="w-24 h-24 drop-shadow-md" priority />
+            {/* Căciula lui Moș Crăciun — vizibilă doar cu tema Crăciun */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/xmas/santa-hat.svg" alt="" width={42} height={37} className="xmas-only xmas-hat" />
           </Link>
 
           <CartLink />
