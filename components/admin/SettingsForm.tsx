@@ -147,7 +147,7 @@ export default function SettingsForm({ initial }: { initial: Settings }) {
           type="text"
           value={courierPin}
           onChange={(e) => setCourierPin(e.target.value)}
-          className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
+          className="w-full"
         />
       </div>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { ImagePlus, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase-client";
 
 // Componentă de upload: alegi o poză de pe telefon/calculator,
@@ -38,19 +39,27 @@ export default function ImageUploader({
     const { data } = supabase.storage.from("images").getPublicUrl(path);
     onChange(data.publicUrl);
     setUploading(false);
+    e.target.value = ""; // permite alegerea aceleiași poze a doua oară
   }
 
   return (
     <div>
-      <label className="block text-sm font-semibold text-navy mb-1">{label}</label>
+      <p className="block text-sm font-semibold text-navy mb-1.5">{label}</p>
       {value && (
-        <div className="w-32 h-32 rounded-lg overflow-hidden mb-2 bg-kraft">
-          <Image src={value} alt="" width={128} height={128} className="object-cover w-full h-full" />
+        <div className="w-40 h-40 rounded-xl overflow-hidden mb-3 bg-kraft border border-kraft">
+          <Image src={value} alt="" width={160} height={160} className="object-cover w-full h-full" />
         </div>
       )}
-      <input type="file" accept="image/*" onChange={handleFile} disabled={uploading} className="text-sm" />
-      {uploading && <p className="text-sm text-navy/60 mt-1">Se încarcă...</p>}
-      {error && <p className="text-sm text-coral mt-1">{error}</p>}
+      <label
+        className={`inline-flex items-center gap-2 cursor-pointer rounded-xl border-2 border-dashed border-kraftDark px-4 py-3 text-sm font-semibold text-navy/70 hover:border-coral hover:text-coral hover:bg-coral/5 focus-within:border-coral transition-colors ${
+          uploading ? "opacity-60 pointer-events-none" : ""
+        }`}
+      >
+        {uploading ? <Loader2 size={18} className="animate-spin" /> : <ImagePlus size={18} />}
+        {uploading ? "Se încarcă..." : value ? "Schimbă imaginea" : "Alege o imagine"}
+        <input type="file" accept="image/*" onChange={handleFile} disabled={uploading} className="sr-only" />
+      </label>
+      {error && <p className="text-sm text-coral mt-1.5">{error}</p>}
     </div>
   );
 }

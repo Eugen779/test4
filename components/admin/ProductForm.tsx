@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase-client";
+import { Trash2, Star } from "lucide-react";
 import ImageUploader from "./ImageUploader";
 import type { Category, Product } from "@/lib/types";
 
@@ -93,210 +94,219 @@ export default function ProductForm({
     router.refresh();
   }
 
+  const priceNum = parseFloat(price);
+  const costNum = parseFloat(costPrice);
+  const profit = !isNaN(priceNum) && !isNaN(costNum) ? priceNum - costNum : null;
+  const margin = profit !== null && priceNum > 0 ? (profit / priceNum) * 100 : null;
+
+  const label = "block text-sm font-semibold text-navy mb-1.5";
+  const card = "bg-white rounded-2xl p-5 shadow-sm space-y-4";
+  const cardTitle = "font-display font-bold text-lg text-navy";
+
   return (
-    <div className="max-w-xl bg-white rounded-2xl p-5 space-y-4 shadow-sm">
-      <div>
-        <label className="block text-sm font-semibold text-navy mb-1">Nume produs</label>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-          placeholder="ex. Icre de Manciuria 100g"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-semibold text-navy mb-1">Descriere</label>
-        <textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          rows={3}
-          className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-        />
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
+    <div className="max-w-3xl space-y-5">
+      <section className={card}>
+        <h2 className={cardTitle}>Informații produs</h2>
         <div>
-          <label className="block text-sm font-semibold text-navy mb-1">Preț (lei)</label>
+          <label className={label}>Nume produs</label>
           <input
-            type="number"
-            step="0.01"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full"
+            placeholder="ex. Icre de Manciuria 100g"
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold text-navy mb-1">Preț tăiat (opțional)</label>
-          <input
-            type="number"
-            step="0.01"
-            value={comparePrice}
-            onChange={(e) => setComparePrice(e.target.value)}
-            className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label className="block text-sm font-semibold text-navy mb-1">
-          Preț de achiziție (cost, doar pentru tine)
-        </label>
-        <input
-          type="number"
-          step="0.01"
-          value={costPrice}
-          onChange={(e) => setCostPrice(e.target.value)}
-          placeholder="cât te costă pe tine produsul"
-          className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-        />
-        <p className="text-xs text-navy/50 mt-1">
-          Folosit doar ca să calculăm profitul la fiecare comandă — nu se vede în magazin.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="block text-sm font-semibold text-navy mb-1">Stoc</label>
-          <input
-            type="number"
-            value={stock}
-            onChange={(e) => setStock(e.target.value)}
-            className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-          />
+          <label className={label}>Descriere</label>
+          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="w-full" />
         </div>
         <div>
-          <label className="block text-sm font-semibold text-navy mb-1">Preț per</label>
-          <select
-            value={unit}
-            onChange={(e) => setUnit(e.target.value)}
-            className="w-full border border-kraftDark rounded-lg px-3 py-2 bg-white focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-          >
-            <option value="buc">Bucată</option>
-            <option value="kg">Kilogram</option>
+          <label className={label}>Categorie</label>
+          <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="w-full">
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
           </select>
         </div>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="block text-sm font-semibold text-navy mb-1">Mărime pachet (opțional)</label>
-          <select
-            value={size}
-            onChange={(e) => setSize(e.target.value)}
-            className="w-full border border-kraftDark rounded-lg px-3 py-2 bg-white focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-          >
-            <option value="">— Fără —</option>
-            <option value="Pachet">Pachet</option>
-            <option value="S">S</option>
-            <option value="M">M</option>
-            <option value="L">L</option>
-          </select>
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-navy mb-1">Greutate aproximativă</label>
-          <input
-            value={weightNote}
-            onChange={(e) => setWeightNote(e.target.value)}
-            placeholder="ex. 250g"
-            className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-          />
-        </div>
-      </div>
-
-      {unit === "kg" && (
-        <div>
-          <label className="block text-sm font-semibold text-navy mb-1">
-            Opțiuni de greutate (grame) — clientul alege una la cumpărare
-          </label>
-          <div className="grid grid-cols-3 gap-2">
-            {weightOptions.map((val, i) => (
-              <input
-                key={i}
-                type="number"
-                value={val}
-                onChange={(e) => {
-                  const next = [...weightOptions];
-                  next[i] = e.target.value;
-                  setWeightOptions(next);
-                }}
-                placeholder={["ex. 700", "ex. 1000", "ex. 2000"][i]}
-                className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-              />
+      <section className={card}>
+        <h2 className={cardTitle}>Imagini</h2>
+        {images.length > 0 && (
+          <div className="flex flex-wrap gap-3">
+            {images.map((url, i) => (
+              <div key={i} className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={url} alt="" className="w-24 h-24 object-cover rounded-xl border border-kraft" />
+                {i === 0 && (
+                  <span className="absolute bottom-1 left-1 inline-flex items-center gap-1 bg-navy/80 text-cream text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
+                    <Star size={9} /> Principală
+                  </span>
+                )}
+                <button
+                  type="button"
+                  aria-label="Șterge imaginea"
+                  onClick={() => setImages(images.filter((_, idx) => idx !== i))}
+                  className="absolute -top-2 -right-2 w-7 h-7 bg-coral text-cream rounded-full text-base shadow-md hover:bg-coralDark"
+                >
+                  ×
+                </button>
+              </div>
             ))}
           </div>
-          <p className="text-xs text-navy/50 mt-1">
-            Prețul de mai sus e per kilogram — pentru fiecare greutate, prețul se calculează automat
-            proporțional (ex. 700g = 70% din prețul per kg).
-          </p>
+        )}
+        <ImageUploader
+          value={null}
+          onChange={(url) => setImages([...images, url])}
+          label={images.length > 0 ? "Adaugă încă o imagine" : "Adaugă imagine"}
+        />
+      </section>
+
+      <section className={card}>
+        <h2 className={cardTitle}>Preț și stoc</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className={label}>Preț (lei)</label>
+            <input type="number" step="0.01" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full" />
+          </div>
+          <div>
+            <label className={label}>Preț tăiat (opțional)</label>
+            <input type="number" step="0.01" inputMode="decimal" value={comparePrice} onChange={(e) => setComparePrice(e.target.value)} className="w-full" />
+          </div>
         </div>
+
+        <div>
+          <label className={label}>Preț de achiziție (cost, doar pentru tine)</label>
+          <input
+            type="number"
+            step="0.01"
+            inputMode="decimal"
+            value={costPrice}
+            onChange={(e) => setCostPrice(e.target.value)}
+            placeholder="cât te costă pe tine produsul"
+            className="w-full"
+          />
+          <p className="text-xs text-navy/50 mt-1.5">
+            Folosit doar ca să calculăm profitul la fiecare comandă — nu se vede în magazin.
+          </p>
+          {profit !== null && (
+            <p
+              className={`mt-2 inline-block text-sm font-semibold px-3 py-1.5 rounded-xl ${
+                profit >= 0 ? "bg-seafoam/15 text-seafoam" : "bg-coral/10 text-coral"
+              }`}
+            >
+              Profit: {profit.toFixed(2)} lei{margin !== null ? ` (${margin.toFixed(0)}% din preț)` : ""}
+            </p>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className={label}>Stoc</label>
+            <input type="number" inputMode="numeric" value={stock} onChange={(e) => setStock(e.target.value)} className="w-full" />
+          </div>
+          <div>
+            <label className={label}>Preț per</label>
+            <select value={unit} onChange={(e) => setUnit(e.target.value)} className="w-full">
+              <option value="buc">Bucată</option>
+              <option value="kg">Kilogram</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className={label}>Mărime pachet (opțional)</label>
+            <select value={size} onChange={(e) => setSize(e.target.value)} className="w-full">
+              <option value="">— Fără —</option>
+              <option value="Pachet">Pachet</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+          <div>
+            <label className={label}>Greutate aproximativă</label>
+            <input value={weightNote} onChange={(e) => setWeightNote(e.target.value)} placeholder="ex. 250g" className="w-full" />
+          </div>
+        </div>
+
+        {unit === "kg" && (
+          <div className="rounded-xl bg-kraft/25 p-4">
+            <label className={label}>Opțiuni de greutate (grame) — clientul alege una la cumpărare</label>
+            <div className="grid grid-cols-3 gap-2">
+              {weightOptions.map((val, i) => (
+                <input
+                  key={i}
+                  type="number"
+                  inputMode="numeric"
+                  value={val}
+                  onChange={(e) => {
+                    const next = [...weightOptions];
+                    next[i] = e.target.value;
+                    setWeightOptions(next);
+                  }}
+                  placeholder={["ex. 700", "ex. 1000", "ex. 2000"][i]}
+                  className="w-full"
+                />
+              ))}
+            </div>
+            <p className="text-xs text-navy/50 mt-2">
+              Prețul de mai sus e per kilogram — pentru fiecare greutate, prețul se calculează automat
+              proporțional (ex. 700g = 70% din prețul per kg).
+            </p>
+          </div>
+        )}
+      </section>
+
+      <section className={card}>
+        <h2 className={cardTitle}>Vizibilitate</h2>
+        <label className="flex items-center justify-between gap-4 cursor-pointer">
+          <span>
+            <span className="block text-sm font-semibold text-navy">Vizibil în magazin</span>
+            <span className="block text-xs text-navy/50">Dacă e oprit, produsul nu apare clienților.</span>
+          </span>
+          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
+        </label>
+        <div className="border-t border-kraft/60" />
+        <label className="flex items-center justify-between gap-4 cursor-pointer">
+          <span>
+            <span className="block text-sm font-semibold text-navy">Pus în evidență</span>
+            <span className="block text-xs text-navy/50">Apare în secțiunea „Raft Avantajos”.</span>
+          </span>
+          <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} />
+        </label>
+      </section>
+
+      {initial && (
+        <section className="rounded-2xl border border-coral/30 bg-coral/5 p-5 flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-navy">Șterge produsul</p>
+            <p className="text-xs text-navy/50">Acțiunea nu poate fi anulată. Dacă vrei doar să-l ascunzi, oprește „Vizibil în magazin”.</p>
+          </div>
+          <button
+            type="button"
+            onClick={handleDelete}
+            className="inline-flex items-center gap-1.5 text-coral border border-coral/40 hover:bg-coral hover:text-cream text-sm font-semibold px-3.5 py-2 rounded-xl shrink-0 transition-colors"
+          >
+            <Trash2 size={15} />
+            Șterge
+          </button>
+        </section>
       )}
 
-      <div>
-        <label className="block text-sm font-semibold text-navy mb-1">Categorie</label>
-        <select
-          value={categoryId}
-          onChange={(e) => setCategoryId(e.target.value)}
-          className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
-        >
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label className="block text-sm font-semibold text-navy mb-2">Imagini produs</label>
-        <div className="flex flex-wrap gap-3">
-          {images.map((url, i) => (
-            <div key={i} className="relative">
-              <img src={url} alt="" className="w-20 h-20 object-cover rounded-lg" />
-              <button
-                onClick={() => setImages(images.filter((_, idx) => idx !== i))}
-                className="absolute -top-2 -right-2 w-5 h-5 bg-coral text-cream rounded-full text-xs"
-              >
-                ×
-              </button>
-            </div>
-          ))}
-        </div>
-        <div className="mt-2">
-          <ImageUploader
-            value={null}
-            onChange={(url) => setImages([...images, url])}
-            label="Adaugă imagine"
-          />
-        </div>
-      </div>
-
-      <div className="flex gap-6">
-        <label className="flex items-center gap-2 text-sm font-medium text-navy">
-          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
-          Vizibil în magazin
-        </label>
-        <label className="flex items-center gap-2 text-sm font-medium text-navy">
-          <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} />
-          Pus în evidență (Raft Avantajos)
-        </label>
-      </div>
-
-      {error && <p className="text-coral text-sm">{error}</p>}
-
-      <div className="flex items-center gap-3 pt-2">
+      {/* Bară de salvare mereu la îndemână, chiar și pe formulare lungi */}
+      <div className="sticky bottom-0 -mx-4 sm:mx-0 px-4 sm:px-0 py-3 bg-cream/90 backdrop-blur border-t border-kraft/70 sm:border-0 sm:bg-transparent sm:backdrop-blur-none z-10">
+        {error && <p className="text-coral text-sm mb-2">{error}</p>}
         <button
           onClick={handleSave}
           disabled={saving || !name || !price}
-          className="bg-coral hover:bg-coralDark text-cream font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md disabled:opacity-50 disabled:hover:shadow-sm"
+          className="w-full sm:w-auto bg-coral hover:bg-coralDark text-cream font-semibold px-8 py-3 rounded-xl shadow-md hover:shadow-lg disabled:opacity-50 disabled:hover:shadow-md"
         >
-          {saving ? "Se salvează..." : "Salvează produsul"}
+          {saving ? "Se salvează..." : initial ? "Salvează modificările" : "Salvează produsul"}
         </button>
-        {initial && (
-          <button onClick={handleDelete} className="text-coral text-sm font-medium">
-            Șterge produsul
-          </button>
-        )}
       </div>
     </div>
   );

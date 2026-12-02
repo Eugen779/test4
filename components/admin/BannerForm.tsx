@@ -56,44 +56,44 @@ export default function BannerForm({ initial }: { initial?: Banner }) {
   }
 
   return (
-    <div className="max-w-md bg-white rounded-2xl p-5 space-y-4 shadow-sm">
+    <div className="max-w-xl bg-white rounded-2xl p-5 space-y-4 shadow-sm">
       <ImageUploader value={imageUrl} onChange={setImageUrl} label="Imagine banner (afișată pe toată lățimea)" />
 
       <div>
         <label className="block text-sm font-semibold text-navy mb-1">Titlu (opțional)</label>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" placeholder="ex. Icre premium" />
+        <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full" placeholder="ex. Icre premium" />
       </div>
 
       <div>
         <label className="block text-sm font-semibold text-navy mb-1">Subtitlu (opțional)</label>
-        <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" placeholder="ex. Calitate superioară direct din ocean" />
+        <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} className="w-full" placeholder="ex. Calitate superioară direct din ocean" />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-semibold text-navy mb-1">Text buton</label>
-          <input value={buttonText} onChange={(e) => setButtonText(e.target.value)} className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+          <input value={buttonText} onChange={(e) => setButtonText(e.target.value)} className="w-full" />
         </div>
         <div>
           <label className="block text-sm font-semibold text-navy mb-1">Link buton</label>
-          <input value={buttonLink} onChange={(e) => setButtonLink(e.target.value)} className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+          <input value={buttonLink} onChange={(e) => setButtonLink(e.target.value)} className="w-full" />
         </div>
       </div>
 
       <div>
         <label className="block text-sm font-semibold text-navy mb-1">Ordine în slider</label>
-        <input type="number" value={displayOrder} onChange={(e) => setDisplayOrder(e.target.value)} className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none" />
+        <input type="number" value={displayOrder} onChange={(e) => setDisplayOrder(e.target.value)} className="w-full" />
       </div>
 
-      <label className="flex items-center gap-2 text-sm font-medium text-navy">
-        <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
+      <label className="flex items-center justify-between gap-4 text-sm font-semibold text-navy cursor-pointer">
         Activ pe homepage
+        <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
       </label>
 
       {error && <p className="text-coral text-sm">{error}</p>}
 
       <div className="flex items-center gap-3 pt-2">
-        <button onClick={handleSave} disabled={saving} className="bg-coral hover:bg-coralDark text-cream font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md disabled:opacity-50 disabled:hover:shadow-sm">
+        <button onClick={handleSave} disabled={saving} className="bg-coral hover:bg-coralDark text-cream font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg disabled:opacity-50 disabled:hover:shadow-sm">
           {saving ? "Se salvează..." : "Salvează bannerul"}
         </button>
         {initial && (

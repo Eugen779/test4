@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ChevronUp, ChevronDown } from "lucide-react";
 import { createClient } from "@/lib/supabase-client";
+import { ActiveBadge } from "@/components/admin/StatusBadge";
 import type { Category } from "@/lib/types";
 
 export default function ReorderableCategoryList({ categories }: { categories: Category[] }) {
@@ -33,15 +34,15 @@ export default function ReorderableCategoryList({ categories }: { categories: Ca
   }
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden divide-y divide-kraft shadow-sm">
+    <div className="bg-white rounded-2xl overflow-hidden divide-y divide-kraft/60 shadow-sm">
       {items.map((c, i) => (
-        <div key={c.id} className="flex items-center gap-3 p-3 hover:bg-kraft/30 transition-colors">
+        <div key={c.id} className="flex items-center gap-3 p-3 hover:bg-kraft/20 transition-colors">
           <div className="flex flex-col shrink-0">
             <button
               onClick={() => move(i, -1)}
               disabled={i === 0 || moving !== null}
               aria-label="Mută mai sus"
-              className="text-navy/50 hover:text-coral disabled:opacity-20"
+              className="p-1 text-navy/40 hover:text-coral disabled:opacity-20"
             >
               <ChevronUp size={18} />
             </button>
@@ -49,7 +50,7 @@ export default function ReorderableCategoryList({ categories }: { categories: Ca
               onClick={() => move(i, 1)}
               disabled={i === items.length - 1 || moving !== null}
               aria-label="Mută mai jos"
-              className="text-navy/50 hover:text-coral disabled:opacity-20"
+              className="p-1 text-navy/40 hover:text-coral disabled:opacity-20"
             >
               <ChevronDown size={18} />
             </button>
@@ -60,9 +61,7 @@ export default function ReorderableCategoryList({ categories }: { categories: Ca
               {c.image_url && <Image src={c.image_url} alt="" width={48} height={48} className="object-cover w-full h-full" />}
             </div>
             <p className="font-semibold text-navy flex-1 truncate">{c.name}</p>
-            <span className={`text-xs font-semibold px-2 py-1 rounded-full shrink-0 ${c.is_active ? "bg-seafoam/20 text-seafoam" : "bg-navy/10 text-navy/50"}`}>
-              {c.is_active ? "Activă" : "Ascunsă"}
-            </span>
+            <ActiveBadge active={c.is_active} on="Activă" off="Ascunsă" />
           </Link>
         </div>
       ))}

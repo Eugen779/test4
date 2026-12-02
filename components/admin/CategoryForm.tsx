@@ -56,13 +56,13 @@ export default function CategoryForm({ initial }: { initial?: Category }) {
   }
 
   return (
-    <div className="max-w-md bg-white rounded-2xl p-5 space-y-4 shadow-sm">
+    <div className="max-w-xl bg-white rounded-2xl p-5 space-y-4 shadow-sm">
       <div>
         <label className="block text-sm font-semibold text-navy mb-1">Nume categorie</label>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
+          className="w-full"
           placeholder="ex. Icre & Caviar"
         />
       </div>
@@ -75,13 +75,13 @@ export default function CategoryForm({ initial }: { initial?: Category }) {
           type="number"
           value={displayOrder}
           onChange={(e) => setDisplayOrder(e.target.value)}
-          className="w-full border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
+          className="w-full"
         />
       </div>
 
-      <label className="flex items-center gap-2 text-sm font-medium text-navy">
-        <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
+      <label className="flex items-center justify-between gap-4 text-sm font-semibold text-navy cursor-pointer">
         Vizibilă în magazin
+        <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
       </label>
 
       {error && <p className="text-coral text-sm">{error}</p>}
@@ -90,7 +90,7 @@ export default function CategoryForm({ initial }: { initial?: Category }) {
         <button
           onClick={handleSave}
           disabled={saving || !name}
-          className="bg-coral hover:bg-coralDark text-cream font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md disabled:opacity-50 disabled:hover:shadow-sm"
+          className="bg-coral hover:bg-coralDark text-cream font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg disabled:opacity-50 disabled:hover:shadow-sm"
         >
           {saving ? "Se salvează..." : "Salvează categoria"}
         </button>

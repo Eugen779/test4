@@ -57,11 +57,11 @@ export default function DeliverySlotsManager({ slots }: { slots: DeliverySlot[] 
     <div className="space-y-5">
       <div className="bg-white rounded-2xl p-5 shadow-sm">
         <h2 className="font-display font-bold text-lg text-navy mb-3">Adaugă interval nou</h2>
-        <div className="grid grid-cols-3 gap-2 mb-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
           <select
             value={dayOfWeek}
             onChange={(e) => setDayOfWeek(e.target.value)}
-            className="border border-kraftDark rounded-lg px-3 py-2 bg-white focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
+            className="w-full min-w-0"
           >
             {DAY_NAMES.map((name, idx) => (
               <option key={idx} value={idx}>
@@ -73,20 +73,20 @@ export default function DeliverySlotsManager({ slots }: { slots: DeliverySlot[] 
             type="time"
             value={startTime}
             onChange={(e) => setStartTime(e.target.value)}
-            className="border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
+            className="w-full min-w-0"
           />
           <input
             type="time"
             value={endTime}
             onChange={(e) => setEndTime(e.target.value)}
-            className="border border-kraftDark rounded-lg px-3 py-2 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none"
+            className="w-full min-w-0"
           />
         </div>
         {error && <p className="text-coral text-sm mb-2">{error}</p>}
         <button
           onClick={handleAdd}
           disabled={saving}
-          className="bg-coral hover:bg-coralDark text-cream font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md disabled:opacity-50"
+          className="bg-coral hover:bg-coralDark text-cream font-semibold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg disabled:opacity-50"
         >
           {saving ? "Se adaugă..." : "+ Adaugă interval"}
         </button>
@@ -113,7 +113,7 @@ export default function DeliverySlotsManager({ slots }: { slots: DeliverySlot[] 
                     >
                       {slot.is_active ? "Activ" : "Oprit"}
                     </button>
-                    <button onClick={() => handleDelete(slot.id)} aria-label="Șterge intervalul" className="text-coral">
+                    <button onClick={() => handleDelete(slot.id)} aria-label="Șterge intervalul" className="text-coral p-2 -m-2 hover:bg-coral/10 rounded-lg">
                       <Trash2 size={16} />
                     </button>
                   </div>

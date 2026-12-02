@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase-client";
 
@@ -13,8 +14,9 @@ export default function LogoutButton() {
         router.push("/admin/login");
         router.refresh();
       }}
-      className="text-cream/70 hover:text-cream text-sm text-left px-3 py-2"
+      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-cream/70 hover:text-cream hover:bg-cream/10 w-full text-left"
     >
+      <LogOut size={18} />
       Deconectare
     </button>
   );
