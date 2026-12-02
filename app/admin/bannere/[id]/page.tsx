@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
 import BannerForm from "@/components/admin/BannerForm";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import type { Banner } from "@/lib/types";
 
 export default async function EditBannerPage({ params }: { params: Promise<{ id: string }> }) {
@@ -9,7 +10,7 @@ export default async function EditBannerPage({ params }: { params: Promise<{ id:
 
   return (
     <div>
-      <h1 className="font-display font-bold text-2xl text-navy mb-5">Editează banner</h1>
+      <AdminPageHeader title="Editează banner" back={{ href: "/admin/bannere", label: "Bannere" }} />
       <BannerForm initial={banner as Banner} />
     </div>
   );

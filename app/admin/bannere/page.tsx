@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase-server";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
+import { ActiveBadge } from "@/components/admin/StatusBadge";
 import type { Banner } from "@/lib/types";
 
 export const revalidate = 0;
@@ -11,33 +14,40 @@ export default async function AdminBannersPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-5">
-        <h1 className="font-display font-bold text-2xl text-navy">Bannere & Homepage</h1>
-        <Link href="/admin/bannere/nou" className="bg-coral hover:bg-coralDark text-cream font-semibold text-sm px-4 py-2 rounded-lg shadow-sm hover:shadow-md">
-          + Banner nou
-        </Link>
-      </div>
-      <p className="text-navy/60 text-sm mb-4">
-        Aceste bannere apar în slider-ul din capul paginii principale, în ordinea de mai jos.
-      </p>
+      <AdminPageHeader
+        title="Bannere & Homepage"
+        description="Aceste bannere apar în slider-ul din capul paginii principale, în ordinea de mai jos."
+        action={
+          <Link
+            href="/admin/bannere/nou"
+            className="inline-flex items-center gap-1.5 bg-coral hover:bg-coralDark text-cream font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md"
+          >
+            <Plus size={16} />
+            <span className="hidden sm:inline">Banner nou</span>
+            <span className="sm:hidden">Nou</span>
+          </Link>
+        }
+      />
 
       <div className="space-y-3">
         {((banners as Banner[]) ?? []).map((b) => (
-          <Link key={b.id} href={`/admin/bannere/${b.id}`} className="flex items-center gap-4 bg-white rounded-2xl p-3 shadow-sm hover:shadow-md transition-all">
-            <div className="w-24 h-16 rounded-lg bg-kraft overflow-hidden shrink-0">
-              <Image src={b.image_url} alt="" width={96} height={64} className="object-cover w-full h-full" />
+          <Link
+            key={b.id}
+            href={`/admin/bannere/${b.id}`}
+            className="flex items-center gap-4 bg-white rounded-2xl p-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+          >
+            <div className="w-28 h-[4.5rem] rounded-xl bg-kraft overflow-hidden shrink-0">
+              <Image src={b.image_url} alt="" width={112} height={72} className="object-cover w-full h-full" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-navy truncate">{b.title || "(fără titlu)"}</p>
               <p className="text-sm text-navy/60 truncate">{b.subtitle}</p>
             </div>
-            <span className={`text-xs font-semibold px-2 py-1 rounded-full ${b.is_active ? "bg-seafoam/20 text-seafoam" : "bg-navy/10 text-navy/50"}`}>
-              {b.is_active ? "Activ" : "Ascuns"}
-            </span>
+            <ActiveBadge active={b.is_active} />
           </Link>
         ))}
         {(!banners || banners.length === 0) && (
-          <p className="p-6 text-center text-navy/50 bg-white rounded-2xl shadow-sm">Niciun banner încă.</p>
+          <p className="p-8 text-center text-navy/50 bg-white rounded-2xl shadow-sm">Niciun banner încă.</p>
         )}
       </div>
     </div>

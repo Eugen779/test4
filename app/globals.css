@@ -302,3 +302,107 @@ textarea:focus-visible {
 :root[data-theme="christmas"] h2.font-display {
   text-shadow: 0 1px 0 rgb(201 162 75 / 0.35);
 }
+
+/* =====================================================================
+   PANOU DE ADMINISTRARE (.admin-ui)
+   Stiluri comune pentru toate formularele din admin: câmpuri mai mari
+   (comode pe telefon), focus clar, comutatoare în loc de bife, butoane de upload.
+   ===================================================================== */
+.admin-ui input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.admin-ui textarea,
+.admin-ui select {
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid rgb(var(--c-kraft-dark) / 0.7);
+  background-color: #fff;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.95rem;
+  color: rgb(var(--c-navy));
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.admin-ui textarea {
+  min-height: 6rem;
+  line-height: 1.5;
+}
+.admin-ui input::placeholder,
+.admin-ui textarea::placeholder {
+  color: rgb(var(--c-navy) / 0.35);
+}
+.admin-ui input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover,
+.admin-ui textarea:hover,
+.admin-ui select:hover {
+  border-color: rgb(var(--c-kraft-dark));
+}
+.admin-ui input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.admin-ui textarea:focus,
+.admin-ui select:focus {
+  outline: none;
+  border-color: rgb(var(--c-coral));
+  box-shadow: 0 0 0 4px rgb(var(--c-coral) / 0.15);
+}
+.admin-ui select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316233D' stroke-opacity='.55' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  cursor: pointer;
+}
+.admin-ui input:disabled,
+.admin-ui select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Bifele devin comutatoare (switch) — mai ușor de apăsat cu degetul */
+.admin-ui input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.6rem;
+  border-radius: 9999px;
+  background: rgb(var(--c-kraft-dark) / 0.55);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.admin-ui input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 0.2s;
+}
+.admin-ui input[type="checkbox"]:checked {
+  background: rgb(var(--c-seafoam));
+}
+.admin-ui input[type="checkbox"]:checked::after {
+  transform: translateX(1.15rem);
+}
+
+/* Toate cardurile albe primesc un contur fin, ca să se vadă clar pe fundal */
+.admin-ui .bg-white.rounded-2xl {
+  border: 1px solid rgb(var(--c-kraft) / 0.75);
+}
+
+.admin-ui button:not(:disabled):active {
+  transform: scale(0.98);
+}
+.admin-ui button:disabled {
+  cursor: not-allowed;
+}
+
+/* Bară de navigare mobilă: fără bară de scroll vizibilă */
+.admin-scroll-x {
+  scrollbar-width: none;
+}
+.admin-scroll-x::-webkit-scrollbar {
+  display: none;
+}

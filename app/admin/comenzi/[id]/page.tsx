@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Phone, Mail, MapPin, CalendarClock, Truck, StickyNote } from "lucide-react";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import { createClient } from "@/lib/supabase-server";
 import OrderStatusSelect from "@/components/admin/OrderStatusSelect";
 import LocationBroadcaster from "@/components/admin/LocationBroadcaster";
@@ -41,55 +42,83 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
   const estimatedProfit = itemsProfit + DELIVERY_FEE;
 
   return (
-    <div className="max-w-xl">
-      <Link href="/admin/comenzi" className="text-coral text-sm font-semibold mb-4 inline-block">
-        ← Înapoi la comenzi
-      </Link>
+    <div className="max-w-2xl">
+      <AdminPageHeader
+        title={`Comanda #${o.order_number}`}
+        description={new Date(o.created_at).toLocaleString("ro-RO", {
+          timeZone: "Europe/Bucharest",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })}
+        back={{ href: "/admin/comenzi", label: "Comenzi" }}
+        action={<OrderStatusSelect orderId={o.id} status={o.status} />}
+      />
 
       <div className="bg-white rounded-2xl p-5 mb-5 shadow-sm">
-        <div className="flex items-center justify-between mb-3">
-          <h1 className="font-display font-bold text-xl text-navy">#{o.order_number}</h1>
-          <OrderStatusSelect orderId={o.id} status={o.status} />
-        </div>
-        <div className="text-sm text-navy/70 space-y-0.5">
-          <p><span className="font-semibold text-navy">Client:</span> {o.customer_name}</p>
-          <p><span className="font-semibold text-navy">Telefon:</span> {o.customer_phone}</p>
-          {o.customer_email && <p><span className="font-semibold text-navy">Email:</span> {o.customer_email}</p>}
-          <p><span className="font-semibold text-navy">Adresă:</span> {o.customer_address}</p>
+        <p className="font-display font-bold text-lg text-navy mb-3">{o.customer_name}</p>
+        <div className="text-sm text-navy/75 space-y-2.5">
+          <p className="flex items-center gap-3">
+            <Phone size={16} className="text-navy/40 shrink-0" />
+            <a href={`tel:${o.customer_phone}`} className="font-semibold text-coral">
+              {o.customer_phone}
+            </a>
+          </p>
+          {o.customer_email && (
+            <p className="flex items-center gap-3">
+              <Mail size={16} className="text-navy/40 shrink-0" />
+              {o.customer_email}
+            </p>
+          )}
+          <p className="flex items-start gap-3">
+            <MapPin size={16} className="text-navy/40 shrink-0 mt-0.5" />
+            {o.customer_address}
+          </p>
           {o.delivery_slot && (
-            <p><span className="font-semibold text-navy">Livrare:</span> {o.delivery_slot}</p>
+            <p className="flex items-center gap-3">
+              <CalendarClock size={16} className="text-navy/40 shrink-0" />
+              {o.delivery_slot}
+            </p>
           )}
           {o.courier_name && (
-            <p><span className="font-semibold text-navy">Curier:</span> {o.courier_name}</p>
+            <p className="flex items-center gap-3">
+              <Truck size={16} className="text-navy/40 shrink-0" />
+              Curier: {o.courier_name}
+            </p>
           )}
-          {o.notes && <p><span className="font-semibold text-navy">Observații:</span> {o.notes}</p>}
+          {o.notes && (
+            <p className="flex items-start gap-3 bg-amber-50 rounded-xl p-3 text-amber-900">
+              <StickyNote size={16} className="shrink-0 mt-0.5" />
+              {o.notes}
+            </p>
+          )}
         </div>
       </div>
 
       {o.status === "in_livrare" && <LocationBroadcaster orderId={o.id} />}
 
-      <div className="bg-white rounded-2xl overflow-hidden divide-y divide-kraft shadow-sm">
-        <p className="px-5 py-3 font-display font-bold text-navy">Produse comandate</p>
+      <div className="bg-white rounded-2xl overflow-hidden divide-y divide-kraft/60 shadow-sm">
+        <p className="px-5 py-4 font-display font-bold text-lg text-navy">Produse comandate</p>
         {orderItems.map((item) => (
-          <div key={item.id} className="flex items-center justify-between px-5 py-3">
-            <div>
+          <div key={item.id} className="flex items-center justify-between gap-3 px-5 py-3.5">
+            <div className="min-w-0">
               <p className="font-semibold text-navy">{item.product_name}</p>
               <p className="text-sm text-navy/60">
                 {item.quantity} × {item.unit_price.toFixed(2)} lei
               </p>
             </div>
-            <p className="font-display font-bold text-coral">{item.subtotal.toFixed(2)} lei</p>
+            <p className="font-display font-bold text-coral shrink-0">{item.subtotal.toFixed(2)} lei</p>
           </div>
         ))}
         <div className="px-5 py-4 bg-kraft/20">
           <div className="flex items-center justify-between">
             <span className="font-display font-bold text-navy">Total comandă</span>
-            <span className="font-display font-bold text-lg text-coral">{o.total.toFixed(2)} lei</span>
+            <span className="font-display font-bold text-xl text-coral">{o.total.toFixed(2)} lei</span>
           </div>
-          <div className="flex items-center justify-between mt-1">
-            <span className="text-xs text-seafoam font-semibold">
-              Profit estimat (produse + livrare 40 lei)
-            </span>
+          <div className="flex items-center justify-between mt-1.5">
+            <span className="text-xs text-seafoam font-semibold">Profit estimat (produse + livrare 40 lei)</span>
             <span className="text-sm font-bold text-seafoam">{estimatedProfit.toFixed(2)} lei</span>
           </div>
         </div>

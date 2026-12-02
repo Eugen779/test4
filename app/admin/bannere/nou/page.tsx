@@ -1,9 +1,10 @@
 import BannerForm from "@/components/admin/BannerForm";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 
 export default function NewBannerPage() {
   return (
     <div>
-      <h1 className="font-display font-bold text-2xl text-navy mb-5">Banner nou</h1>
+      <AdminPageHeader title="Banner nou" back={{ href: "/admin/bannere", label: "Bannere" }} />
       <BannerForm />
     </div>
   );

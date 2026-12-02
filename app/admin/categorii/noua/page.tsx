@@ -1,9 +1,10 @@
 import CategoryForm from "@/components/admin/CategoryForm";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 
 export default function NewCategoryPage() {
   return (
     <div>
-      <h1 className="font-display font-bold text-2xl text-navy mb-5">Categorie nouă</h1>
+      <AdminPageHeader title="Categorie nouă" back={{ href: "/admin/categorii", label: "Categorii" }} />
       <CategoryForm />
     </div>
   );

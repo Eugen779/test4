@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
 import SettingsForm from "@/components/admin/SettingsForm";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import type { Settings } from "@/lib/types";
 
 export const revalidate = 0;
@@ -10,7 +11,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <div>
-      <h1 className="font-display font-bold text-2xl text-navy mb-5">Setări</h1>
+      <AdminPageHeader title="Setări" description="Aspectul magazinului, comanda minimă și accesul curierilor." />
       <SettingsForm initial={settings as Settings} />
     </div>
   );

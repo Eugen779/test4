@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
 import CategoryForm from "@/components/admin/CategoryForm";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import type { Category } from "@/lib/types";
 
 export default async function EditCategoryPage({ params }: { params: Promise<{ id: string }> }) {
@@ -9,7 +10,11 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
 
   return (
     <div>
-      <h1 className="font-display font-bold text-2xl text-navy mb-5">Editează categorie</h1>
+      <AdminPageHeader
+        title="Editează categorie"
+        description={(category as Category | null)?.name}
+        back={{ href: "/admin/categorii", label: "Categorii" }}
+      />
       <CategoryForm initial={category as Category} />
     </div>
   );

@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
 import ProductForm from "@/components/admin/ProductForm";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import type { Category, Product } from "@/lib/types";
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
@@ -12,7 +13,11 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 
   return (
     <div>
-      <h1 className="font-display font-bold text-2xl text-navy mb-5">Editează produs</h1>
+      <AdminPageHeader
+        title="Editează produs"
+        description={(product as Product | null)?.name}
+        back={{ href: "/admin/produse", label: "Produse" }}
+      />
       <ProductForm categories={(categories as Category[]) ?? []} initial={product as Product} />
     </div>
   );

@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase-server";
 import ProductForm from "@/components/admin/ProductForm";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import type { Category } from "@/lib/types";
 
 export default async function NewProductPage() {
@@ -8,7 +9,7 @@ export default async function NewProductPage() {
 
   return (
     <div>
-      <h1 className="font-display font-bold text-2xl text-navy mb-5">Produs nou</h1>
+      <AdminPageHeader title="Produs nou" back={{ href: "/admin/produse", label: "Produse" }} />
       <ProductForm categories={(categories as Category[]) ?? []} />
     </div>
   );
