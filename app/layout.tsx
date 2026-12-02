@@ -1,27 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Inter, Caveat } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { CartProvider } from "@/lib/cart-context";
 import MetaPixel from "@/components/MetaPixel";
 import ChristmasSnow from "@/components/ChristmasSnow";
 import { getSiteTheme } from "@/lib/get-site-theme";
+// Fonturile vin din pachete npm (Fontsource), nu de la Google în timpul build-ului —
+// așa build-ul nu mai poate pica din cauza răspunsurilor Google Fonts.
+// Numele de familie ("Baloo 2", "Inter", "Caveat") sunt cele din variabilele din globals.css.
+import "@fontsource/baloo-2/600.css";
+import "@fontsource/baloo-2/700.css";
+import "@fontsource/baloo-2/800.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/caveat/600.css";
 import "./globals.css";
-
-const baloo = Baloo_2({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-baloo",
-});
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-});
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-caveat",
-});
 
 export const metadata: Metadata = {
   title: "Ocean Produs — Calitate superioară direct din ocean",
@@ -46,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="ro" data-theme={theme}>
-      <body className={`${baloo.variable} ${inter.variable} ${caveat.variable} font-body bg-cream text-navy`}>
+      <body className="font-body bg-cream text-navy">
         <MetaPixel />
         <CartProvider>{children}</CartProvider>
         {theme === "christmas" && <ChristmasSnow />}
